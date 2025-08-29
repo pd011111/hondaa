@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic G9 - One Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+  <!-- Header / Menu -->
+  <header>
+    <div class="logo">
+      <img src="honda-logo-honda-civic-type-r-car-honda-cr-v-png-favpng-iSH9M91vrSjYj3D49UmkyqpJw-removebg-preview.png" alt="Logo Honda">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio" class="active">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+      </ul>
+    </nav>
+    <div class="controls">
+      <button id="toggle-theme" class="icon-button">
+        <span class="icon">🌞</span>
+        <span class="text">Dia / Noite</span>
+      </button>
+      <label for="brightness" class="brightness-control">
+        <span class="icon">🔆</span>
+        Brilho:
+        <input type="range" id="brightness" min="50" max="150" value="100">
+      </label>
+    </div>
+  </header>
+
+  <!-- Section Início -->
+  <section id="inicio" class="container fade-section">
+    <h2>Bem-vindo ao Civic G9</h2>
+    <p>Conheça o Honda Civic G9, um ícone da engenharia japonesa que combina estilo, performance e confiabilidade. Explore sua história, versões e projetos personalizados.</p>
+  </section>
+
+  <!-- Section Sobre -->
+  <section id="sobre" class="container info-box fade-section">
+    <h2>Sobre o Civic e a Honda</h2>
+    <div class="sobre-conteudo">
+      <img src="images__11_-removebg-preview.png" alt="Civic G9" class="sobre-img">
+      <p>O Honda Civic G9 representa a nona geração do modelo, lançado com inovações em design e tecnologia. A Honda, fundada em 1948, construiu sua reputação global com veículos confiáveis e eficientes, conquistando fãs ao redor do mundo.</p>
+    </div>
+  </section>
+
+  <!-- Section Galeria -->
+  <section id="galeria" class="container info-box fade-section">
+    <h2>Galeria e Projetos</h2>
+    <p>Confira alguns projetos de modificações feitos em Civics G9, mostrando a versatilidade e a cultura JDM que envolve este modelo.</p>
+    <div class="gallery">
+      <img src="2015-02-13-2d8a7899lr-removebg-preview.png" alt="Civic G9 preto esportivo">
+      <img src="2ce0cbf11e2e19c551192e83bfb37f7e-removebg-preview.png" alt="Civic G9 cinza original">
+      <img src="3e48c472c436f422b658b4ec2e9fcc0f-removebg-preview.png" alt="Civic G9 prata rebaixado">
+      <img src="images__11_-removebg-preview.png" alt="Civic G9 branco stance">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Honda Civic G9 - Cultura JDM 🇯🇵</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Scroll suave e menu ativo
+    const menuLinks = document.querySelectorAll('header nav a');
+    menuLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        menuLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // Alternar tema Dia / Noite
+    const toggleTheme = document.getElementById('toggle-theme');
+    toggleTheme.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      document.body.classList.toggle('dark-mode');
+      const icon = toggleTheme.querySelector('.icon');
+      icon.textContent = document.body.classList.contains('light-mode') ? '🌞' : '🌙';
+    });
+
+    // Controle de brilho com transição suave
+    const brightnessControl = document.getElementById('brightness');
+    brightnessControl.addEventListener('input', () => {
+      document.body.style.transition = 'filter 0.3s';
+      document.body.style.filter = `brightness(${brightnessControl.value}%)`;
+    });
+
+    // Fade-in das sections
+    const fadeSections = document.querySelectorAll('.fade-section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeSections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
